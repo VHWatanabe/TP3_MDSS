@@ -1,0 +1,27 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: tp3-mdss-deployment
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: tp3-mdss
+  template:
+    metadata:
+      labels:
+        app: tp3-mdss
+    spec:
+      containers:
+        - name: tp3-mdss
+          image: tp3-mdss:0.0.1-SNAPSHOT
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8080
+          env:
+            - name: SPRING_DATASOURCE_URL
+              value: jdbc:postgresql://postgres:5432/tp3_mdss
+            - name: SPRING_DATASOURCE_USERNAME
+              value: postgres
+            - name: SPRING_DATASOURCE_PASSWORD
+              value: postgres
